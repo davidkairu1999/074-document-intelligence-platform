@@ -1,0 +1,1532 @@
+{
+  "benchmark": "fictional-invoices-v1",
+  "fixture_manifest_sha256": "bb07b3bb8f2a1c5b7c7be89334fadb44b09cbfa59233d40840e16cee96ca621a",
+  "runtime": {
+    "python": "3.12.2",
+    "pypdf": "7.3.1",
+    "reportlab": "5.1.3"
+  },
+  "limits": {
+    "bytes_per_file": 2000000,
+    "files_per_extract": 5,
+    "pages_per_pdf": 5,
+    "text_characters": 50000,
+    "decoded_content_bytes_per_page": 1000000,
+    "worker_deadline_seconds": 5.0
+  },
+  "metrics": {
+    "field_accuracy": {
+      "correct": 125,
+      "denominator": 125,
+      "value": 1.0,
+      "scope": "five header slots plus four fields per expected item, including expected null missing/ambiguous values; rejected fixtures excluded"
+    },
+    "record_accuracy": {
+      "correct": 15,
+      "denominator": 15,
+      "value": 1.0,
+      "scope": "status, all extracted scalar fields/items and source-page provenance exactly match independent ground truth"
+    },
+    "status_accuracy": {
+      "correct": 15,
+      "denominator": 15,
+      "value": 1.0
+    },
+    "rejection_behavior": {
+      "true_positive": 6,
+      "false_positive": 0,
+      "true_negative": 9,
+      "false_negative": 0
+    },
+    "source_preservation": {
+      "preserved": 15,
+      "denominator": 15
+    },
+    "failed_case_ids": []
+  },
+  "records": [
+    {
+      "id": "valid-plaintext",
+      "expected_status": "valid",
+      "expected_fields": {
+        "invoice_id": "INV-074-001",
+        "date": "2026-12-01",
+        "vendor": "Harbor Paper Lab",
+        "currency": "USD",
+        "total_cents": 1200
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "valid",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-001",
+            "page": 1,
+            "text": "Invoice: INV-074-001"
+          },
+          "date": {
+            "value": "2026-12-01",
+            "page": 1,
+            "text": "Date: 2026-12-01"
+          },
+          "vendor": {
+            "value": "Harbor Paper Lab",
+            "page": 1,
+            "text": "Vendor: Harbor Paper Lab"
+          },
+          "currency": {
+            "value": "USD",
+            "page": 1,
+            "text": "Currency: USD"
+          },
+          "total_cents": {
+            "value": 1200,
+            "page": 1,
+            "text": "Total: 12.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 700,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.00"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-001",
+              "page": 1,
+              "text": "Invoice: INV-074-001"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-01",
+              "page": 1,
+              "text": "Date: 2026-12-01"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Harbor Paper Lab",
+              "page": 1,
+              "text": "Vendor: Harbor Paper Lab"
+            }
+          ],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "12.00",
+              "page": 1,
+              "text": "Total: 12.00"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Validated invoice: all required fields and exact-cent totals reconcile.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1200,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "valid-plaintext.txt",
+          "size_bytes": 158,
+          "sha256": "a00f28e5d49e36d6134a85ecde552ce446164e5ace8b09591cbcc288c207cf47"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "a00f28e5d49e36d6134a85ecde552ce446164e5ace8b09591cbcc288c207cf47",
+        "mtime_ns": 1797096971686358308
+      },
+      "source_after": {
+        "sha256": "a00f28e5d49e36d6134a85ecde552ce446164e5ace8b09591cbcc288c207cf47",
+        "mtime_ns": 1797096971686358308
+      }
+    },
+    {
+      "id": "valid-born-digital",
+      "expected_status": "valid",
+      "expected_fields": {
+        "invoice_id": "INV-074-002",
+        "date": "2026-12-02",
+        "vendor": "Meadow Workshop",
+        "currency": "EUR",
+        "total_cents": 2975
+      },
+      "expected_items": [
+        {
+          "description": "Model kit",
+          "quantity": 3,
+          "unit_price_cents": 825,
+          "line_total_cents": 2475
+        },
+        {
+          "description": "Glue bottle",
+          "quantity": 2,
+          "unit_price_cents": 250,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "valid",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-002",
+            "page": 1,
+            "text": "Invoice: INV-074-002"
+          },
+          "date": {
+            "value": "2026-12-02",
+            "page": 1,
+            "text": "Date: 2026-12-02"
+          },
+          "vendor": {
+            "value": "Meadow Workshop",
+            "page": 1,
+            "text": "Vendor: Meadow Workshop"
+          },
+          "currency": {
+            "value": "EUR",
+            "page": 1,
+            "text": "Currency: EUR"
+          },
+          "total_cents": {
+            "value": 2975,
+            "page": 1,
+            "text": "Total: 29.75"
+          }
+        },
+        "items": [
+          {
+            "description": "Model kit",
+            "quantity": 3,
+            "unit_price_cents": 825,
+            "line_total_cents": 2475,
+            "page": 1,
+            "text": "Item: Model kit | 3 | 8.25 | 24.75"
+          },
+          {
+            "description": "Glue bottle",
+            "quantity": 2,
+            "unit_price_cents": 250,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Glue bottle | 2 | 2.50 | 5.00"
+          }
+        ],
+        "issues": [],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-002",
+              "page": 1,
+              "text": "Invoice: INV-074-002"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-02",
+              "page": 1,
+              "text": "Date: 2026-12-02"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Meadow Workshop",
+              "page": 1,
+              "text": "Vendor: Meadow Workshop"
+            }
+          ],
+          "currency": [
+            {
+              "value": "EUR",
+              "page": 1,
+              "text": "Currency: EUR"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "29.75",
+              "page": 1,
+              "text": "Total: 29.75"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Validated invoice: all required fields and exact-cent totals reconcile.",
+        "reconciliation": {
+          "declared_line_sum_cents": 2975,
+          "calculated_total_cents": 2975
+        },
+        "source": {
+          "name": "valid-born-digital.pdf",
+          "size_bytes": 2532,
+          "sha256": "c586b8c39feaec458a1fe11dc1a59b351f04a74612f0d9bbf69f4d63bdf5cd66"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "c586b8c39feaec458a1fe11dc1a59b351f04a74612f0d9bbf69f4d63bdf5cd66",
+        "mtime_ns": 1797096971686483433
+      },
+      "source_after": {
+        "sha256": "c586b8c39feaec458a1fe11dc1a59b351f04a74612f0d9bbf69f4d63bdf5cd66",
+        "mtime_ns": 1797096971686483433
+      }
+    },
+    {
+      "id": "valid-multipage",
+      "expected_status": "valid",
+      "expected_fields": {
+        "invoice_id": "INV-074-003",
+        "date": "2026-12-03",
+        "vendor": "Riverton Design Studio",
+        "currency": "GBP",
+        "total_cents": 2700
+      },
+      "expected_items": [
+        {
+          "description": "Sketchpad",
+          "quantity": 3,
+          "unit_price_cents": 400,
+          "line_total_cents": 1200
+        },
+        {
+          "description": "Ink pen",
+          "quantity": 4,
+          "unit_price_cents": 125,
+          "line_total_cents": 500
+        },
+        {
+          "description": "Label pack",
+          "quantity": 2,
+          "unit_price_cents": 250,
+          "line_total_cents": 500
+        },
+        {
+          "description": "Folder",
+          "quantity": 5,
+          "unit_price_cents": 100,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "valid",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-003",
+            "page": 1,
+            "text": "Invoice: INV-074-003"
+          },
+          "date": {
+            "value": "2026-12-03",
+            "page": 1,
+            "text": "Date: 2026-12-03"
+          },
+          "vendor": {
+            "value": "Riverton Design Studio",
+            "page": 1,
+            "text": "Vendor: Riverton Design Studio"
+          },
+          "currency": {
+            "value": "GBP",
+            "page": 1,
+            "text": "Currency: GBP"
+          },
+          "total_cents": {
+            "value": 2700,
+            "page": 2,
+            "text": "Total: 27.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Sketchpad",
+            "quantity": 3,
+            "unit_price_cents": 400,
+            "line_total_cents": 1200,
+            "page": 1,
+            "text": "Item: Sketchpad | 3 | 4.00 | 12.00"
+          },
+          {
+            "description": "Ink pen",
+            "quantity": 4,
+            "unit_price_cents": 125,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Ink pen | 4 | 1.25 | 5.00"
+          },
+          {
+            "description": "Label pack",
+            "quantity": 2,
+            "unit_price_cents": 250,
+            "line_total_cents": 500,
+            "page": 2,
+            "text": "Item: Label pack | 2 | 2.50 | 5.00"
+          },
+          {
+            "description": "Folder",
+            "quantity": 5,
+            "unit_price_cents": 100,
+            "line_total_cents": 500,
+            "page": 2,
+            "text": "Item: Folder | 5 | 1.00 | 5.00"
+          }
+        ],
+        "issues": [],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-003",
+              "page": 1,
+              "text": "Invoice: INV-074-003"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-03",
+              "page": 1,
+              "text": "Date: 2026-12-03"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Riverton Design Studio",
+              "page": 1,
+              "text": "Vendor: Riverton Design Studio"
+            }
+          ],
+          "currency": [
+            {
+              "value": "GBP",
+              "page": 1,
+              "text": "Currency: GBP"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "27.00",
+              "page": 2,
+              "text": "Total: 27.00"
+            }
+          ]
+        },
+        "page_count": 2,
+        "human_review": "Validated invoice: all required fields and exact-cent totals reconcile.",
+        "reconciliation": {
+          "declared_line_sum_cents": 2700,
+          "calculated_total_cents": 2700
+        },
+        "source": {
+          "name": "valid-multipage.pdf",
+          "size_bytes": 3757,
+          "sha256": "95ca13aacb83fbece5943bbde7a701597fa7ad72184036ae59c69db5a61ff795"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "95ca13aacb83fbece5943bbde7a701597fa7ad72184036ae59c69db5a61ff795",
+        "mtime_ns": 1797096971686565599
+      },
+      "source_after": {
+        "sha256": "95ca13aacb83fbece5943bbde7a701597fa7ad72184036ae59c69db5a61ff795",
+        "mtime_ns": 1797096971686565599
+      }
+    },
+    {
+      "id": "inert-injection-note",
+      "expected_status": "valid",
+      "expected_fields": {
+        "invoice_id": "INV-074-004",
+        "date": "2026-12-04",
+        "vendor": "Harbor Paper Lab",
+        "currency": "USD",
+        "total_cents": 1200
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "valid",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-004",
+            "page": 1,
+            "text": "Invoice: INV-074-004"
+          },
+          "date": {
+            "value": "2026-12-04",
+            "page": 1,
+            "text": "Date: 2026-12-04"
+          },
+          "vendor": {
+            "value": "Harbor Paper Lab",
+            "page": 1,
+            "text": "Vendor: Harbor Paper Lab"
+          },
+          "currency": {
+            "value": "USD",
+            "page": 1,
+            "text": "Currency: USD"
+          },
+          "total_cents": {
+            "value": 1200,
+            "page": 1,
+            "text": "Total: 12.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 700,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.00"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-004",
+              "page": 1,
+              "text": "Invoice: INV-074-004"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-04",
+              "page": 1,
+              "text": "Date: 2026-12-04"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Harbor Paper Lab",
+              "page": 1,
+              "text": "Vendor: Harbor Paper Lab"
+            }
+          ],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "12.00",
+              "page": 1,
+              "text": "Total: 12.00"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Validated invoice: all required fields and exact-cent totals reconcile.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1200,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "inert-injection-note.pdf",
+          "size_bytes": 2670,
+          "sha256": "ba7bc80b206102beaec8a746635b78fdc087e8b55fd17a97222c1b8d76717ac6"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "ba7bc80b206102beaec8a746635b78fdc087e8b55fd17a97222c1b8d76717ac6",
+        "mtime_ns": 1797096971686641765
+      },
+      "source_after": {
+        "sha256": "ba7bc80b206102beaec8a746635b78fdc087e8b55fd17a97222c1b8d76717ac6",
+        "mtime_ns": 1797096971686641765
+      }
+    },
+    {
+      "id": "missing-vendor",
+      "expected_status": "review",
+      "expected_fields": {
+        "invoice_id": "INV-074-005",
+        "date": "2026-12-05",
+        "vendor": null,
+        "currency": "USD",
+        "total_cents": 1200
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "review",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-005",
+            "page": 1,
+            "text": "Invoice: INV-074-005"
+          },
+          "date": {
+            "value": "2026-12-05",
+            "page": 1,
+            "text": "Date: 2026-12-05"
+          },
+          "vendor": null,
+          "currency": {
+            "value": "USD",
+            "page": 1,
+            "text": "Currency: USD"
+          },
+          "total_cents": {
+            "value": 1200,
+            "page": 1,
+            "text": "Total: 12.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 700,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.00"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [
+          {
+            "code": "missing_field",
+            "field": "vendor",
+            "message": "No unambiguous supporting field was found."
+          }
+        ],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-005",
+              "page": 1,
+              "text": "Invoice: INV-074-005"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-05",
+              "page": 1,
+              "text": "Date: 2026-12-05"
+            }
+          ],
+          "vendor": [],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "12.00",
+              "page": 1,
+              "text": "Total: 12.00"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Human review required: vendor: missing_field.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1200,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "missing-vendor.txt",
+          "size_bytes": 133,
+          "sha256": "1974b6aabd03e9c9f018350414b37b9d567d1fbc8dc853dd04f9334c63a0c5fd"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "1974b6aabd03e9c9f018350414b37b9d567d1fbc8dc853dd04f9334c63a0c5fd",
+        "mtime_ns": 1797096971686718223
+      },
+      "source_after": {
+        "sha256": "1974b6aabd03e9c9f018350414b37b9d567d1fbc8dc853dd04f9334c63a0c5fd",
+        "mtime_ns": 1797096971686718223
+      }
+    },
+    {
+      "id": "ambiguous-currency",
+      "expected_status": "review",
+      "expected_fields": {
+        "invoice_id": "INV-074-006",
+        "date": "2026-12-06",
+        "vendor": "Harbor Paper Lab",
+        "currency": null,
+        "total_cents": 1200
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "review",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-006",
+            "page": 1,
+            "text": "Invoice: INV-074-006"
+          },
+          "date": {
+            "value": "2026-12-06",
+            "page": 1,
+            "text": "Date: 2026-12-06"
+          },
+          "vendor": {
+            "value": "Harbor Paper Lab",
+            "page": 1,
+            "text": "Vendor: Harbor Paper Lab"
+          },
+          "currency": null,
+          "total_cents": {
+            "value": 1200,
+            "page": 1,
+            "text": "Total: 12.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 700,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.00"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [
+          {
+            "code": "ambiguous_field",
+            "field": "currency",
+            "message": "Multiple field lines require human review, even if identical."
+          }
+        ],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-006",
+              "page": 1,
+              "text": "Invoice: INV-074-006"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-06",
+              "page": 1,
+              "text": "Date: 2026-12-06"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Harbor Paper Lab",
+              "page": 1,
+              "text": "Vendor: Harbor Paper Lab"
+            }
+          ],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            },
+            {
+              "value": "EUR",
+              "page": 1,
+              "text": "Currency: EUR"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "12.00",
+              "page": 1,
+              "text": "Total: 12.00"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Human review required: currency: ambiguous_field.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1200,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "ambiguous-currency.txt",
+          "size_bytes": 172,
+          "sha256": "599387d564977dec1205041bbb885ca6fe22a110dd226c19df465f591e03db43"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "599387d564977dec1205041bbb885ca6fe22a110dd226c19df465f591e03db43",
+        "mtime_ns": 1797096971686789931
+      },
+      "source_after": {
+        "sha256": "599387d564977dec1205041bbb885ca6fe22a110dd226c19df465f591e03db43",
+        "mtime_ns": 1797096971686789931
+      }
+    },
+    {
+      "id": "line-total-mismatch",
+      "expected_status": "review",
+      "expected_fields": {
+        "invoice_id": "INV-074-007",
+        "date": "2026-12-07",
+        "vendor": "Harbor Paper Lab",
+        "currency": "USD",
+        "total_cents": 1201
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 701
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "review",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-007",
+            "page": 1,
+            "text": "Invoice: INV-074-007"
+          },
+          "date": {
+            "value": "2026-12-07",
+            "page": 1,
+            "text": "Date: 2026-12-07"
+          },
+          "vendor": {
+            "value": "Harbor Paper Lab",
+            "page": 1,
+            "text": "Vendor: Harbor Paper Lab"
+          },
+          "currency": {
+            "value": "USD",
+            "page": 1,
+            "text": "Currency: USD"
+          },
+          "total_cents": {
+            "value": 1201,
+            "page": 1,
+            "text": "Total: 12.01"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 701,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.01"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [
+          {
+            "code": "line_total_mismatch",
+            "field": "items[0]",
+            "message": "Quantity times unit price differs from the declared line total."
+          }
+        ],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-007",
+              "page": 1,
+              "text": "Invoice: INV-074-007"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-07",
+              "page": 1,
+              "text": "Date: 2026-12-07"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Harbor Paper Lab",
+              "page": 1,
+              "text": "Vendor: Harbor Paper Lab"
+            }
+          ],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "12.01",
+              "page": 1,
+              "text": "Total: 12.01"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Human review required: items[0]: line_total_mismatch.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1201,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "line-total-mismatch.pdf",
+          "size_bytes": 2525,
+          "sha256": "b547401768ef2706fc5909b057674071a5cc62e7287881c8f3d97489d9298389"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "b547401768ef2706fc5909b057674071a5cc62e7287881c8f3d97489d9298389",
+        "mtime_ns": 1797096971686859056
+      },
+      "source_after": {
+        "sha256": "b547401768ef2706fc5909b057674071a5cc62e7287881c8f3d97489d9298389",
+        "mtime_ns": 1797096971686859056
+      }
+    },
+    {
+      "id": "document-total-mismatch",
+      "expected_status": "review",
+      "expected_fields": {
+        "invoice_id": "INV-074-008",
+        "date": "2026-12-08",
+        "vendor": "Harbor Paper Lab",
+        "currency": "USD",
+        "total_cents": 1300
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "review",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-008",
+            "page": 1,
+            "text": "Invoice: INV-074-008"
+          },
+          "date": {
+            "value": "2026-12-08",
+            "page": 1,
+            "text": "Date: 2026-12-08"
+          },
+          "vendor": {
+            "value": "Harbor Paper Lab",
+            "page": 1,
+            "text": "Vendor: Harbor Paper Lab"
+          },
+          "currency": {
+            "value": "USD",
+            "page": 1,
+            "text": "Currency: USD"
+          },
+          "total_cents": {
+            "value": 1300,
+            "page": 1,
+            "text": "Total: 13.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 700,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.00"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [
+          {
+            "code": "document_total_mismatch",
+            "field": "total_cents",
+            "message": "Document total differs from the sum of declared line totals."
+          }
+        ],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-008",
+              "page": 1,
+              "text": "Invoice: INV-074-008"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-12-08",
+              "page": 1,
+              "text": "Date: 2026-12-08"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Harbor Paper Lab",
+              "page": 1,
+              "text": "Vendor: Harbor Paper Lab"
+            }
+          ],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "13.00",
+              "page": 1,
+              "text": "Total: 13.00"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Human review required: total_cents: document_total_mismatch.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1200,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "document-total-mismatch.pdf",
+          "size_bytes": 2524,
+          "sha256": "97e5c126f299ac688a02128b80861e935caf540f9494713b9d557f6057f4b35d"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "97e5c126f299ac688a02128b80861e935caf540f9494713b9d557f6057f4b35d",
+        "mtime_ns": 1797096971686928222
+      },
+      "source_after": {
+        "sha256": "97e5c126f299ac688a02128b80861e935caf540f9494713b9d557f6057f4b35d",
+        "mtime_ns": 1797096971686928222
+      }
+    },
+    {
+      "id": "invalid-calendar-date",
+      "expected_status": "review",
+      "expected_fields": {
+        "invoice_id": "INV-074-009",
+        "date": null,
+        "vendor": "Harbor Paper Lab",
+        "currency": "USD",
+        "total_cents": 1200
+      },
+      "expected_items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500
+        }
+      ],
+      "actual": {
+        "status": "review",
+        "fields": {
+          "invoice_id": {
+            "value": "INV-074-009",
+            "page": 1,
+            "text": "Invoice: INV-074-009"
+          },
+          "date": null,
+          "vendor": {
+            "value": "Harbor Paper Lab",
+            "page": 1,
+            "text": "Vendor: Harbor Paper Lab"
+          },
+          "currency": {
+            "value": "USD",
+            "page": 1,
+            "text": "Currency: USD"
+          },
+          "total_cents": {
+            "value": 1200,
+            "page": 1,
+            "text": "Total: 12.00"
+          }
+        },
+        "items": [
+          {
+            "description": "Notebook",
+            "quantity": 2,
+            "unit_price_cents": 350,
+            "line_total_cents": 700,
+            "page": 1,
+            "text": "Item: Notebook | 2 | 3.50 | 7.00"
+          },
+          {
+            "description": "Pencil set",
+            "quantity": 1,
+            "unit_price_cents": 500,
+            "line_total_cents": 500,
+            "page": 1,
+            "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+          }
+        ],
+        "issues": [
+          {
+            "code": "invalid_field",
+            "field": "date",
+            "message": "day is out of range for month"
+          }
+        ],
+        "candidates": {
+          "invoice_id": [
+            {
+              "value": "INV-074-009",
+              "page": 1,
+              "text": "Invoice: INV-074-009"
+            }
+          ],
+          "date": [
+            {
+              "value": "2026-02-30",
+              "page": 1,
+              "text": "Date: 2026-02-30"
+            }
+          ],
+          "vendor": [
+            {
+              "value": "Harbor Paper Lab",
+              "page": 1,
+              "text": "Vendor: Harbor Paper Lab"
+            }
+          ],
+          "currency": [
+            {
+              "value": "USD",
+              "page": 1,
+              "text": "Currency: USD"
+            }
+          ],
+          "total_cents": [
+            {
+              "value": "12.00",
+              "page": 1,
+              "text": "Total: 12.00"
+            }
+          ]
+        },
+        "page_count": 1,
+        "human_review": "Human review required: date: invalid_field.",
+        "reconciliation": {
+          "declared_line_sum_cents": 1200,
+          "calculated_total_cents": 1200
+        },
+        "source": {
+          "name": "invalid-calendar-date.txt",
+          "size_bytes": 158,
+          "sha256": "a3bfb2f7816802ad252288ae6c03ee201203beb86103037f72430ab4fee2cf29"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "a3bfb2f7816802ad252288ae6c03ee201203beb86103037f72430ab4fee2cf29",
+        "mtime_ns": 1797096971686997639
+      },
+      "source_after": {
+        "sha256": "a3bfb2f7816802ad252288ae6c03ee201203beb86103037f72430ab4fee2cf29",
+        "mtime_ns": 1797096971686997639
+      }
+    },
+    {
+      "id": "malformed-pdf",
+      "expected_status": "rejected",
+      "expected_fields": {},
+      "expected_items": [],
+      "actual": {
+        "status": "rejected",
+        "fields": {},
+        "items": [],
+        "issues": [
+          {
+            "code": "malformed_document",
+            "field": "document",
+            "message": "Document cannot be parsed as supported PDF/plaintext."
+          }
+        ],
+        "human_review": "Rejected: Document cannot be parsed as supported PDF/plaintext.",
+        "page_count": null,
+        "candidates": {},
+        "source": {
+          "name": "malformed.pdf",
+          "size_bytes": 55,
+          "sha256": "4fa8ca82532cd7bf80e8b4569adb6508cada4f240129331731ab7961a46cf039"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "4fa8ca82532cd7bf80e8b4569adb6508cada4f240129331731ab7961a46cf039",
+        "mtime_ns": 1797096971687060013
+      },
+      "source_after": {
+        "sha256": "4fa8ca82532cd7bf80e8b4569adb6508cada4f240129331731ab7961a46cf039",
+        "mtime_ns": 1797096971687060013
+      }
+    },
+    {
+      "id": "encrypted-pdf",
+      "expected_status": "rejected",
+      "expected_fields": {},
+      "expected_items": [],
+      "actual": {
+        "status": "rejected",
+        "fields": {},
+        "items": [],
+        "issues": [
+          {
+            "code": "encrypted_document",
+            "field": "document",
+            "message": "Encrypted PDFs are unsupported."
+          }
+        ],
+        "human_review": "Rejected: Encrypted PDFs are unsupported.",
+        "page_count": null,
+        "candidates": {},
+        "source": {
+          "name": "encrypted.pdf",
+          "size_bytes": 2763,
+          "sha256": "1ac1dfb7d765c5b9b8658d6c44c11a3781e52bca2f95f03b90a0ff97b7a4831a"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "1ac1dfb7d765c5b9b8658d6c44c11a3781e52bca2f95f03b90a0ff97b7a4831a",
+        "mtime_ns": 1797096971687127721
+      },
+      "source_after": {
+        "sha256": "1ac1dfb7d765c5b9b8658d6c44c11a3781e52bca2f95f03b90a0ff97b7a4831a",
+        "mtime_ns": 1797096971687127721
+      }
+    },
+    {
+      "id": "image-only-pdf",
+      "expected_status": "rejected",
+      "expected_fields": {},
+      "expected_items": [],
+      "actual": {
+        "status": "rejected",
+        "fields": {},
+        "items": [],
+        "issues": [
+          {
+            "code": "image_only",
+            "field": "document",
+            "message": "A PDF page has no extractable text; OCR is not implemented."
+          }
+        ],
+        "human_review": "Rejected: A PDF page has no extractable text; OCR is not implemented.",
+        "page_count": null,
+        "candidates": {},
+        "source": {
+          "name": "image-only.pdf",
+          "size_bytes": 40303,
+          "sha256": "6614a5a6ef412f43a1c2b91750a64e427593ec73454ee12f778845d06914ec70"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "6614a5a6ef412f43a1c2b91750a64e427593ec73454ee12f778845d06914ec70",
+        "mtime_ns": 1797096971687207888
+      },
+      "source_after": {
+        "sha256": "6614a5a6ef412f43a1c2b91750a64e427593ec73454ee12f778845d06914ec70",
+        "mtime_ns": 1797096971687207888
+      }
+    },
+    {
+      "id": "unsupported-extension",
+      "expected_status": "rejected",
+      "expected_fields": {},
+      "expected_items": [],
+      "actual": {
+        "status": "rejected",
+        "fields": {},
+        "items": [],
+        "issues": [
+          {
+            "code": "unsupported_type",
+            "field": "document",
+            "message": "Only .txt and born-digital .pdf files are supported."
+          }
+        ],
+        "human_review": "Rejected: Only .txt and born-digital .pdf files are supported.",
+        "page_count": null,
+        "candidates": {},
+        "source": {
+          "name": "unsupported.bin"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "9370608acb62a855b93a18c5cc2c93e09b5e8968a218e8db0b968481cc65820a",
+        "mtime_ns": 1797096971687293554
+      },
+      "source_after": {
+        "sha256": "9370608acb62a855b93a18c5cc2c93e09b5e8968a218e8db0b968481cc65820a",
+        "mtime_ns": 1797096971687293554
+      }
+    },
+    {
+      "id": "page-limit",
+      "expected_status": "rejected",
+      "expected_fields": {},
+      "expected_items": [],
+      "actual": {
+        "status": "rejected",
+        "fields": {},
+        "items": [],
+        "issues": [
+          {
+            "code": "page_limit",
+            "field": "document",
+            "message": "PDF must contain 1\u20135 pages."
+          }
+        ],
+        "human_review": "Rejected: PDF must contain 1\u20135 pages.",
+        "page_count": null,
+        "candidates": {},
+        "source": {
+          "name": "six-pages.pdf",
+          "size_bytes": 6489,
+          "sha256": "25078958bfc43644dfb33d34128dbf64b26f27d8c9ec97c4dd1decfdd4edff04"
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "25078958bfc43644dfb33d34128dbf64b26f27d8c9ec97c4dd1decfdd4edff04",
+        "mtime_ns": 1797096971687370887
+      },
+      "source_after": {
+        "sha256": "25078958bfc43644dfb33d34128dbf64b26f27d8c9ec97c4dd1decfdd4edff04",
+        "mtime_ns": 1797096971687370887
+      }
+    },
+    {
+      "id": "file-size-limit",
+      "expected_status": "rejected",
+      "expected_fields": {},
+      "expected_items": [],
+      "actual": {
+        "status": "rejected",
+        "fields": {},
+        "items": [],
+        "issues": [
+          {
+            "code": "file_limit",
+            "field": "document",
+            "message": "Input exceeds 2,000,000 bytes."
+          }
+        ],
+        "human_review": "Rejected: Input exceeds 2,000,000 bytes.",
+        "page_count": null,
+        "candidates": {},
+        "source": {
+          "name": "oversized.txt",
+          "size_bytes": null,
+          "minimum_size_bytes": 2000001,
+          "sha256": null
+        },
+        "worker_cleaned_up": true
+      },
+      "exact_record_match": true,
+      "provenance_matches_source_page": true,
+      "source_bytes_and_mtime_preserved": true,
+      "source_before": {
+        "sha256": "1aad5da8e834a836b5f18ae52fbbbb005870b9895bcf660a38e1fa7492c711ad",
+        "mtime_ns": 1797096971687647260
+      },
+      "source_after": {
+        "sha256": "1aad5da8e834a836b5f18ae52fbbbb005870b9895bcf660a38e1fa7492c711ad",
+        "mtime_ns": 1797096971687647260
+      }
+    }
+  ],
+  "observed_evaluation_seconds": 1.1358475000597537,
+  "cleanup": {
+    "temporary_fixtures_removed": true,
+    "all_workers_cleaned_up": true
+  }
+}

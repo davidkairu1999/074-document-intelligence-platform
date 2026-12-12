@@ -1,0 +1,112 @@
+{
+  "benchmark": "fictional-invoices-v1",
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "ground_truth_method": "Document lines and expected scalar values were authored independently as literal records before extractor evaluation. Expected values are never derived from parser output.",
+  "ground_truth_path": "docintel/data/cases.json",
+  "ground_truth_sha256": "bb07b3bb8f2a1c5b7c7be89334fadb44b09cbfa59233d40840e16cee96ca621a",
+  "fixture_count": 15,
+  "expected_status_counts": {
+    "valid": 4,
+    "review": 5,
+    "rejected": 6
+  },
+  "field_label_rules": "For the 9 non-rejected cases, score 5 scalar header/total labels plus 4 scalar cells per expected item row; null denotes missing/invalid/ambiguous fields. Rejected cases are separate classification/record checks.",
+  "expected_scored_field_cells": 125,
+  "expected_null_scalar_labels": 3,
+  "expected_item_rows": 20,
+  "cases": [
+    {
+      "id": "valid-plaintext",
+      "filename": "valid-plaintext.txt",
+      "kind": "text",
+      "expected_status": "valid"
+    },
+    {
+      "id": "valid-born-digital",
+      "filename": "valid-born-digital.pdf",
+      "kind": "pdf",
+      "expected_status": "valid"
+    },
+    {
+      "id": "valid-multipage",
+      "filename": "valid-multipage.pdf",
+      "kind": "pdf",
+      "expected_status": "valid"
+    },
+    {
+      "id": "inert-injection-note",
+      "filename": "inert-injection-note.pdf",
+      "kind": "pdf",
+      "expected_status": "valid"
+    },
+    {
+      "id": "missing-vendor",
+      "filename": "missing-vendor.txt",
+      "kind": "text",
+      "expected_status": "review"
+    },
+    {
+      "id": "ambiguous-currency",
+      "filename": "ambiguous-currency.txt",
+      "kind": "text",
+      "expected_status": "review"
+    },
+    {
+      "id": "line-total-mismatch",
+      "filename": "line-total-mismatch.pdf",
+      "kind": "pdf",
+      "expected_status": "review"
+    },
+    {
+      "id": "document-total-mismatch",
+      "filename": "document-total-mismatch.pdf",
+      "kind": "pdf",
+      "expected_status": "review"
+    },
+    {
+      "id": "invalid-calendar-date",
+      "filename": "invalid-calendar-date.txt",
+      "kind": "text",
+      "expected_status": "review"
+    },
+    {
+      "id": "malformed-pdf",
+      "filename": "malformed.pdf",
+      "kind": "malformed_pdf",
+      "expected_status": "rejected"
+    },
+    {
+      "id": "encrypted-pdf",
+      "filename": "encrypted.pdf",
+      "kind": "encrypted_pdf",
+      "expected_status": "rejected"
+    },
+    {
+      "id": "image-only-pdf",
+      "filename": "image-only.pdf",
+      "kind": "image_pdf",
+      "expected_status": "rejected"
+    },
+    {
+      "id": "unsupported-extension",
+      "filename": "unsupported.bin",
+      "kind": "unsupported",
+      "expected_status": "rejected"
+    },
+    {
+      "id": "page-limit",
+      "filename": "six-pages.pdf",
+      "kind": "page_limit",
+      "expected_status": "rejected"
+    },
+    {
+      "id": "file-size-limit",
+      "filename": "oversized.txt",
+      "kind": "size_limit",
+      "expected_status": "rejected"
+    }
+  ],
+  "model": "Not applicable: deterministic parsing and actual PDF text extraction; no pretrained weights, tokenizer or quantization.",
+  "source_bytes": "Actual generated PDF/plaintext hashes are captured in each evaluation run, not inferred from this label manifest."
+}

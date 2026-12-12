@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "status": "PASS",
+  "renderer": "Poppler pdftoppm26.11.0",
+  "configuration": "project-local Fontconfig pointing to bundled fonts; no global settings changed",
+  "inspection": "Four rendered pages viewed directly. Text, amounts, multi-page continuation and footer page numbers are legible; no clipping, overlap or missing glyphs observed. Image-only fixture visibly contains invoice content; fixture tests separately establish absence of a text layer.",
+  "sources": {
+    "valid-born-digital.pdf": {
+      "sha256": "c586b8c39feaec458a1fe11dc1a59b351f04a74612f0d9bbf69f4d63bdf5cd66",
+      "size_bytes": 2532
+    },
+    "valid-multipage.pdf": {
+      "sha256": "95ca13aacb83fbece5943bbde7a701597fa7ad72184036ae59c69db5a61ff795",
+      "size_bytes": 3757
+    },
+    "image-only.pdf": {
+      "sha256": "6614a5a6ef412f43a1c2b91750a64e427593ec73454ee12f778845d06914ec70",
+      "size_bytes": 40303
+    }
+  },
+  "rendered_pages": {
+    "image-only-1.png": {
+      "sha256": "4ccc91512c6c99ab4025fc4768a7f802ef6761dce8b0e10b4e4b33ef7c40a21f",
+      "size_bytes": 35177
+    },
+    "valid-born-digital-1.png": {
+      "sha256": "f8484c7a273f78a1f85687fb8c607a21a3607dfb39161b6403654fe37754baad",
+      "size_bytes": 40966
+    },
+    "valid-multipage-1.png": {
+      "sha256": "013c76a58d3c58661e504800d0196be7581d4e949cb076af2e8148fb1729f719",
+      "size_bytes": 42526
+    },
+    "valid-multipage-2.png": {
+      "sha256": "9c100b29880b723579a874dc2e59875a121f0baa3468b27ae8a8861a9481ddbe",
+      "size_bytes": 36032
+    }
+  },
+  "limits": "Representative fixture visual QA, not a guarantee for arbitrary document layouts."
+}

@@ -1,0 +1,86 @@
+{
+  "source_sha256": {
+    ".github/workflows/ci.yml": "5e9cfcd6c686c36e6faabb1656b1c1b658f9ee16b3307e84c8d591a002c28d60",
+    ".gitignore": "031914d047f9db31009b9d492900530754199fc650bfb03579e9735ea6e4187f",
+    "MANIFEST.in": "9e713234befe015a55f27539404b62083901d4c51d39a6cbd674c450ecb042f8",
+    "docintel/__init__.py": "e2b32bc6111a328bc74aaabbc25efb48145ca5dd41a1c9b388946ece5085735a",
+    "docintel/__main__.py": "e79021339a024094834a9b5fd9db5957793b11ee06d72204ffdb69ab8364190a",
+    "docintel/data/cases.json": "bb07b3bb8f2a1c5b7c7be89334fadb44b09cbfa59233d40840e16cee96ca621a",
+    "docintel/demo.py": "f7fdba2433017f9c702a671eb0894002f7cb23e6dca990ce8da09fa79afe714e",
+    "docintel/evaluation.py": "a353dc9df589e064afefef5f396384e682acf1152b5017e1bd43af69c831840a",
+    "docintel/extraction.py": "d1602e6039e952548c2edcca21e786373508b72f539129cec4dbd6b3c948d781",
+    "docintel/fixtures.py": "3de32c63030ac727ade0832c573d252fa7f81303af71b8730b535da8d603647e",
+    "docintel/parser.py": "d7fad84c39267fc0d81f310a611ad1efe099d2642f57b1d9afd6d4d93aa8b7b8",
+    "pyproject.toml": "d1dcbaaae538f7c1445beca1f7b73487bd3b81250b306569794084f48793f49a",
+    "requirements-dev.in": "69581b0d75faedd22b43bbf3518803087814978d94e39649116da045e0135872",
+    "requirements-dev.txt": "eee86c162fa5d468c7122ae99315a95f72e29c2da9d2a5b2d945cbb18c596a7c",
+    "requirements-runtime.in": "411a99838e8fcaaa575532870a56118ffaa060ca85c01d874f0c7a9e0501cabb",
+    "requirements-runtime.txt": "da4fe1ae8a24bbc5e6228906dcf46311395d543d9343b82edd526f5310fe2d8b",
+    "scripts/demo.py": "f5ab2a4932e69f4df7fbf43a402c68c6928fd63aae2faebfba64a0a48eddfa05",
+    "scripts/verify_wheel.py": "9fda8be039ef4bf7e53ec03647da6c70788c37ff550e475358516fda60f2a3cf",
+    "tests/test_evaluation_cli.py": "b5bb1289a876c1c738ef4c680b17a03d0e82513506c6ab058dd08db356dc68e1",
+    "tests/test_extraction.py": "c3c51fac5841a4c193ca7d49ee8cfd14363ac73ed74ff80a211da67da894cccf",
+    "tests/test_fixtures.py": "29e032362ff956b0c6e1adf7f02f0c1ae286ec877a7fcd57d01c30a13be8b964"
+  },
+  "status": "PASS",
+  "checks": {
+    "lint": {
+      "exit_code": 0
+    },
+    "format": {
+      "exit_code": 0
+    },
+    "tests": {
+      "exit_code": 0
+    },
+    "dependency-consistency": {
+      "exit_code": 0
+    },
+    "audit": {
+      "exit_code": 0
+    },
+    "build": {
+      "exit_code": 0
+    },
+    "installed-wheel": {
+      "exit_code": 0
+    }
+  },
+  "tests": {
+    "tests": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "covered_lines": 411,
+    "num_statements": 457,
+    "percent_covered": 88.20678513731825,
+    "percent_covered_display": "88",
+    "missing_lines": 46,
+    "excluded_lines": 0,
+    "percent_statements_covered": 89.93435448577681,
+    "percent_statements_covered_display": "90",
+    "num_branches": 162,
+    "num_partial_branches": 11,
+    "covered_branches": 135,
+    "missing_branches": 27,
+    "percent_branches_covered": 83.33333333333333,
+    "percent_branches_covered_display": "83"
+  },
+  "audit": {
+    "distributions": 45,
+    "findings": 0
+  },
+  "packaging": {
+    "status": "PASS",
+    "python": "3.12.2",
+    "platform": "macOS-26.7.4-arm64-arm-64bit",
+    "wheel_sha256": "ddcccb510a21ea768e62f46c553afda79c3b2eaffb91a49ce19e19698398e563",
+    "source_archive_sha256": "5a272e8044078fd6dbb5cfdf8b8d6e12eff5264f87a38757ff8e0ae73ab8b722",
+    "source_archive_contents_verified": true,
+    "imported_from_installed_environment": true,
+    "demo_passed": true,
+    "temporary_environment_removed": true
+  }
+}

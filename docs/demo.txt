@@ -1,0 +1,247 @@
+{
+  "kind": "actual PDF/plaintext parsing; exact cents; independent synthetic ground truth",
+  "runtime": {
+    "python": "3.12.2",
+    "pypdf": "7.3.1",
+    "reportlab": "5.1.3"
+  },
+  "limits": {
+    "bytes_per_file": 2000000,
+    "files_per_extract": 5,
+    "pages_per_pdf": 5,
+    "text_characters": 50000,
+    "decoded_content_bytes_per_page": 1000000,
+    "worker_deadline_seconds": 5.0
+  },
+  "fixture_manifest_sha256": "bb07b3bb8f2a1c5b7c7be89334fadb44b09cbfa59233d40840e16cee96ca621a",
+  "metrics": {
+    "field_accuracy": {
+      "correct": 125,
+      "denominator": 125,
+      "value": 1.0,
+      "scope": "five header slots plus four fields per expected item, including expected null missing/ambiguous values; rejected fixtures excluded"
+    },
+    "record_accuracy": {
+      "correct": 15,
+      "denominator": 15,
+      "value": 1.0,
+      "scope": "status, all extracted scalar fields/items and source-page provenance exactly match independent ground truth"
+    },
+    "status_accuracy": {
+      "correct": 15,
+      "denominator": 15,
+      "value": 1.0
+    },
+    "rejection_behavior": {
+      "true_positive": 6,
+      "false_positive": 0,
+      "true_negative": 9,
+      "false_negative": 0
+    },
+    "source_preservation": {
+      "preserved": 15,
+      "denominator": 15
+    },
+    "failed_case_ids": []
+  },
+  "examples": [
+    {
+      "id": "valid-born-digital",
+      "status": "valid",
+      "fields": {
+        "invoice_id": {
+          "value": "INV-074-002",
+          "page": 1,
+          "text": "Invoice: INV-074-002"
+        },
+        "date": {
+          "value": "2026-12-02",
+          "page": 1,
+          "text": "Date: 2026-12-02"
+        },
+        "vendor": {
+          "value": "Meadow Workshop",
+          "page": 1,
+          "text": "Vendor: Meadow Workshop"
+        },
+        "currency": {
+          "value": "EUR",
+          "page": 1,
+          "text": "Currency: EUR"
+        },
+        "total_cents": {
+          "value": 2975,
+          "page": 1,
+          "text": "Total: 29.75"
+        }
+      },
+      "items": [
+        {
+          "description": "Model kit",
+          "quantity": 3,
+          "unit_price_cents": 825,
+          "line_total_cents": 2475,
+          "page": 1,
+          "text": "Item: Model kit | 3 | 8.25 | 24.75"
+        },
+        {
+          "description": "Glue bottle",
+          "quantity": 2,
+          "unit_price_cents": 250,
+          "line_total_cents": 500,
+          "page": 1,
+          "text": "Item: Glue bottle | 2 | 2.50 | 5.00"
+        }
+      ],
+      "page_count": 1,
+      "issues": [],
+      "human_review": "Validated invoice: all required fields and exact-cent totals reconcile.",
+      "source_bytes_and_mtime_preserved": true
+    },
+    {
+      "id": "valid-multipage",
+      "status": "valid",
+      "fields": {
+        "invoice_id": {
+          "value": "INV-074-003",
+          "page": 1,
+          "text": "Invoice: INV-074-003"
+        },
+        "date": {
+          "value": "2026-12-03",
+          "page": 1,
+          "text": "Date: 2026-12-03"
+        },
+        "vendor": {
+          "value": "Riverton Design Studio",
+          "page": 1,
+          "text": "Vendor: Riverton Design Studio"
+        },
+        "currency": {
+          "value": "GBP",
+          "page": 1,
+          "text": "Currency: GBP"
+        },
+        "total_cents": {
+          "value": 2700,
+          "page": 2,
+          "text": "Total: 27.00"
+        }
+      },
+      "items": [
+        {
+          "description": "Sketchpad",
+          "quantity": 3,
+          "unit_price_cents": 400,
+          "line_total_cents": 1200,
+          "page": 1,
+          "text": "Item: Sketchpad | 3 | 4.00 | 12.00"
+        },
+        {
+          "description": "Ink pen",
+          "quantity": 4,
+          "unit_price_cents": 125,
+          "line_total_cents": 500,
+          "page": 1,
+          "text": "Item: Ink pen | 4 | 1.25 | 5.00"
+        },
+        {
+          "description": "Label pack",
+          "quantity": 2,
+          "unit_price_cents": 250,
+          "line_total_cents": 500,
+          "page": 2,
+          "text": "Item: Label pack | 2 | 2.50 | 5.00"
+        },
+        {
+          "description": "Folder",
+          "quantity": 5,
+          "unit_price_cents": 100,
+          "line_total_cents": 500,
+          "page": 2,
+          "text": "Item: Folder | 5 | 1.00 | 5.00"
+        }
+      ],
+      "page_count": 2,
+      "issues": [],
+      "human_review": "Validated invoice: all required fields and exact-cent totals reconcile.",
+      "source_bytes_and_mtime_preserved": true
+    },
+    {
+      "id": "ambiguous-currency",
+      "status": "review",
+      "fields": {
+        "invoice_id": {
+          "value": "INV-074-006",
+          "page": 1,
+          "text": "Invoice: INV-074-006"
+        },
+        "date": {
+          "value": "2026-12-06",
+          "page": 1,
+          "text": "Date: 2026-12-06"
+        },
+        "vendor": {
+          "value": "Harbor Paper Lab",
+          "page": 1,
+          "text": "Vendor: Harbor Paper Lab"
+        },
+        "currency": null,
+        "total_cents": {
+          "value": 1200,
+          "page": 1,
+          "text": "Total: 12.00"
+        }
+      },
+      "items": [
+        {
+          "description": "Notebook",
+          "quantity": 2,
+          "unit_price_cents": 350,
+          "line_total_cents": 700,
+          "page": 1,
+          "text": "Item: Notebook | 2 | 3.50 | 7.00"
+        },
+        {
+          "description": "Pencil set",
+          "quantity": 1,
+          "unit_price_cents": 500,
+          "line_total_cents": 500,
+          "page": 1,
+          "text": "Item: Pencil set | 1 | 5.00 | 5.00"
+        }
+      ],
+      "page_count": 1,
+      "issues": [
+        {
+          "code": "ambiguous_field",
+          "field": "currency",
+          "message": "Multiple field lines require human review, even if identical."
+        }
+      ],
+      "human_review": "Human review required: currency: ambiguous_field.",
+      "source_bytes_and_mtime_preserved": true
+    },
+    {
+      "id": "image-only-pdf",
+      "status": "rejected",
+      "fields": {},
+      "items": [],
+      "page_count": null,
+      "issues": [
+        {
+          "code": "image_only",
+          "field": "document",
+          "message": "A PDF page has no extractable text; OCR is not implemented."
+        }
+      ],
+      "human_review": "Rejected: A PDF page has no extractable text; OCR is not implemented.",
+      "source_bytes_and_mtime_preserved": true
+    }
+  ],
+  "observed_evaluation_seconds": 1.7315617500571534,
+  "cleanup": {
+    "temporary_fixtures_removed": true,
+    "all_workers_cleaned_up": true
+  }
+}
